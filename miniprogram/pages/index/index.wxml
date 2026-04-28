@@ -1,0 +1,87 @@
+<!-- pages/index/index.wxml -->
+<view class="page {{pageClass}}" catchtap="onCloseSwipe">
+  <!-- 顶部筛选栏 -->
+  <view class="header">
+    <view class="header-top">
+      <view class="title">我的待办</view>
+      <view class="filter-btn" bindtap="toggleFilter">
+        <text class="filter-icon">{{showFilter ? '▴' : '▾'}}</text>
+        <text>筛选</text>
+      </view>
+    </view>
+
+    <view class="filter-panel {{showFilter ? 'open' : ''}}">
+      <view class="filter-row">
+        <text class="filter-label">分类</text>
+        <scroll-view scroll-x class="chip-scroll">
+          <view class="chip-list">
+            <view class="chip {{filterCategory === 'all' ? 'chip-active' : ''}}"
+                  data-value="all" bindtap="onFilterCategory">全部</view>
+            <view wx:for="{{categories}}" wx:key="value"
+                  class="chip {{filterCategory === item.value ? 'chip-active' : ''}}"
+                  data-value="{{item.value}}" bindtap="onFilterCategory">
+              {{item.emoji}} {{item.label}}
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+      <view class="filter-row">
+        <text class="filter-label">状态</text>
+        <view class="chip-list">
+          <view class="chip {{filterDone === 'all' ? 'chip-active' : ''}}"
+                data-value="all" bindtap="onFilterDone">全部</view>
+          <view class="chip {{filterDone === 'undone' ? 'chip-active' : ''}}"
+                data-value="undone" bindtap="onFilterDone">未完成</view>
+          <view class="chip {{filterDone === 'done' ? 'chip-active' : ''}}"
+                data-value="done" bindtap="onFilterDone">已完成</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Todo 列表 -->
+  <view class="todo-list" wx:if="{{!isEmpty}}">
+    <view wx:for="{{todos}}" wx:key="id" class="todo-row">
+      <view class="todo-card {{swipeId === item.id ? 'swiped' : ''}} {{item.done ? 'is-done' : ''}}"
+            bindtouchstart="onTouchStart"
+            bindtouchend="onTouchEnd"
+            data-id="{{item.id}}"
+            catchtap="">
+        <!-- 左侧优先级条 -->
+        <view class="priority-bar" style="background: {{item._priorityColor}};"></view>
+        <!-- 复选框 -->
+        <view class="check {{item.done ? 'checked' : ''}}"
+              data-id="{{item.id}}" catchtap="onToggleDone">
+          <text wx:if="{{item.done}}" class="check-mark">✓</text>
+        </view>
+        <!-- 内容 -->
+        <view class="todo-body" data-id="{{item.id}}" catchtap="onEdit">
+          <view class="todo-title">{{item.title}}</view>
+          <view class="todo-meta">
+            <text class="meta-tag">{{item._categoryEmoji}}</text>
+            <text wx:if="{{item._dueLabel}}" class="meta-due {{item._isOverdue ? 'overdue' : ''}}">
+              ⏰ {{item._dueLabel}}
+            </text>
+          </view>
+        </view>
+      </view>
+      <!-- 左滑后的操作按钮 -->
+      <view class="swipe-actions">
+        <view class="swipe-btn archive" data-id="{{item.id}}" catchtap="onArchive">归档</view>
+        <view class="swipe-btn delete" data-id="{{item.id}}" catchtap="onDelete">删除</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty" wx:if="{{isEmpty}}">
+    <text class="empty-emoji">📝</text>
+    <text class="empty-text">还没有待办</text>
+    <text class="empty-hint">点击下方按钮添加第一个吧</text>
+  </view>
+
+  <!-- 浮动新增按钮 -->
+  <view class="fab" bindtap="onAdd">
+    <text class="fab-icon">+</text>
+  </view>
+</view>

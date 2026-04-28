@@ -1,0 +1,131 @@
+.page { min-height: 100vh; padding: 24rpx; }
+
+.section {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-label {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  margin-bottom: 20rpx;
+  font-weight: 500;
+}
+
+.input {
+  width: 100%;
+  font-size: 32rpx;
+  color: var(--color-text-primary);
+  min-height: 80rpx;
+  line-height: 1.5;
+}
+
+.option-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.option {
+  flex: 1 0 calc(33.33% - 12rpx);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  padding: 24rpx 8rpx;
+  background: var(--color-divider);
+  border-radius: var(--radius-md);
+  transition: all 0.2s;
+}
+
+.option-active {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.option-active .option-label { color: #ffffff; }
+
+.option-emoji { font-size: 40rpx; }
+
+.option-label {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.priority-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.priority-pill {
+  flex: 1;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-divider);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-md);
+  border: 2rpx solid transparent;
+  font-size: 28rpx;
+  transition: all 0.2s;
+}
+
+.date-row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.date-picker { flex: 1; }
+
+.date-display {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  height: 80rpx;
+  padding: 0 24rpx;
+  background: var(--color-divider);
+  border-radius: var(--radius-md);
+  font-size: 28rpx;
+  color: var(--color-text-tertiary);
+}
+
+.date-display.has-date { color: var(--color-text-primary); }
+
+.date-icon { font-size: 28rpx; }
+
+.date-clear {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: var(--color-border);
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+}
+
+.action-bar {
+  margin-top: 48rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.save-btn { width: 100%; }
+
+.delete-btn {
+  width: 100%;
+  background: transparent;
+  color: var(--color-danger);
+  border: 2rpx solid var(--color-danger);
+  border-radius: var(--radius-md);
+  font-size: 28rpx;
+  height: 80rpx;
+  line-height: 76rpx;
+}

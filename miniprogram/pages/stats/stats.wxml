@@ -1,0 +1,56 @@
+<view class="page {{pageClass}}">
+  <view class="hero card">
+    <view class="hero-row">
+      <view class="hero-num">{{completionRate}}%</view>
+      <view class="hero-label">总完成率</view>
+    </view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{completionRate}}%;"></view>
+    </view>
+    <view class="hero-meta">
+      已完成 {{stats.totalDone}} / 共 {{stats.totalActive}} 项
+    </view>
+  </view>
+
+  <view class="quick-stats">
+    <view class="stat-card">
+      <view class="stat-num">{{stats.todayDone}}</view>
+      <view class="stat-label">今日完成</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-num">{{stats.weekDone}}</view>
+      <view class="stat-label">7日完成</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-num warning">{{stats.overdueCount}}</view>
+      <view class="stat-label">已逾期</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-num accent">{{stats.highPriority}}</view>
+      <view class="stat-label">高优先</view>
+    </view>
+  </view>
+
+  <view class="section-title">分类完成情况</view>
+
+  <view wx:if="{{categoryList.length === 0}}" class="empty">
+    <text class="empty-emoji">📊</text>
+    <text class="empty-text">还没有数据</text>
+  </view>
+
+  <view wx:else class="category-list">
+    <view wx:for="{{categoryList}}" wx:key="key" class="cat-card">
+      <view class="cat-header">
+        <view class="cat-info">
+          <text class="cat-emoji">{{item.emoji}}</text>
+          <text class="cat-label">{{item.label}}</text>
+        </view>
+        <text class="cat-percent">{{item.percent}}%</text>
+      </view>
+      <view class="cat-track">
+        <view class="cat-fill" style="width: {{item.percent}}%;"></view>
+      </view>
+      <view class="cat-meta">{{item.done}} / {{item.total}}</view>
+    </view>
+  </view>
+</view>

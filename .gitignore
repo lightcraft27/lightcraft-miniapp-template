@@ -1,0 +1,37 @@
+# ============ 依赖 ============
+node_modules/
+
+# ============ 凭证（⚠️ 绝不提交）============
+# 小程序上传私钥
+keys/private.*.key
+!keys/private.example.key
+
+# 潜在的敏感配置
+.env
+.env.local
+.env.*.local
+config.local.js
+config.secret.*
+
+# ============ 构建/运行产物 ============
+dist/
+build/
+*.log
+
+# CI 生成的预览二维码/sourcemap（本地临时文件）
+preview.jpg
+preview-*.jpg
+sourcemap.zip
+sourcemap-*.zip
+
+# ============ 系统/IDE ============
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# ============ 微信开发者工具 ============
+.idea/
+project.private.config.json

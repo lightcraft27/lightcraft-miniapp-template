@@ -1,0 +1,19 @@
+{
+  "name": "lightcraft-miniapp-template",
+  "private": true,
+  "version": "1.0.0",
+  "description": "轻舟待办 — 微信小程序原生模板（含 CI 上传/预览/成员管理）",
+  "scripts": {
+    "preview": "node scripts/ci.js preview",
+    "upload": "node scripts/ci.js upload",
+    "sourcemap": "node scripts/ci.js sourcemap",
+    "member": "node scripts/mp-ci.js"
+  },
+  "devDependencies": {
+    "miniprogram-ci": "^1.9.8",
+    "miniprogram-mp-ci": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

@@ -1,0 +1,32 @@
+<view class="page {{pageClass}}">
+  <view class="group card">
+    <view class="row">
+      <view class="row-left">
+        <text class="row-icon">🌙</text>
+        <text class="row-label">夜间模式</text>
+      </view>
+      <switch checked="{{isDark}}" bindchange="onToggleTheme" color="#4A90E2" />
+    </view>
+  </view>
+
+  <view class="group card">
+    <view class="row" bindtap="onClearAll">
+      <view class="row-left">
+        <text class="row-icon">🗑️</text>
+        <text class="row-label danger">清空所有数据</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view class="row" bindtap="onAbout">
+      <view class="row-left">
+        <text class="row-icon">ℹ️</text>
+        <text class="row-label">关于</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+  </view>
+
+  <view class="footer">
+    <text>轻舟待办 v{{version}}</text>
+  </view>
+</view>

@@ -1,0 +1,62 @@
+<view class="page {{pageClass}}">
+  <!-- 输入框 -->
+  <view class="section">
+    <view class="section-label">待办内容</view>
+    <textarea class="input"
+              placeholder="想做什么？"
+              value="{{title}}"
+              maxlength="200"
+              auto-height
+              bindinput="onTitleInput" />
+  </view>
+
+  <!-- 分类选择 -->
+  <view class="section">
+    <view class="section-label">分类</view>
+    <view class="option-grid">
+      <view wx:for="{{categories}}" wx:key="value"
+            class="option {{category === item.value ? 'option-active' : ''}}"
+            data-value="{{item.value}}"
+            bindtap="onCategoryTap">
+        <text class="option-emoji">{{item.emoji}}</text>
+        <text class="option-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 优先级 -->
+  <view class="section">
+    <view class="section-label">优先级</view>
+    <view class="priority-row">
+      <view wx:for="{{priorities}}" wx:key="value"
+            class="priority-pill {{priority === item.value ? 'priority-active' : ''}}"
+            style="{{priority === item.value ? 'background:' + item.color + ';color:#fff;border-color:' + item.color : ''}}"
+            data-value="{{item.value}}"
+            bindtap="onPriorityTap">
+        {{item.label}}优先
+      </view>
+    </view>
+  </view>
+
+  <!-- 截止日期 -->
+  <view class="section">
+    <view class="section-label">截止日期</view>
+    <view class="date-row">
+      <picker mode="date" value="{{dueDateStr}}" bindchange="onDateChange" class="date-picker">
+        <view class="date-display {{dueDateStr ? 'has-date' : ''}}">
+          <text class="date-icon">⏰</text>
+          <text>{{dueDateStr || '不设置'}}</text>
+        </view>
+      </picker>
+      <view wx:if="{{dueDateStr}}" class="date-clear" bindtap="onClearDate">×</view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-bar">
+    <button class="btn-primary save-btn" bindtap="onSave">
+      {{isEdit ? '保存修改' : '添加待办'}}
+    </button>
+    <button wx:if="{{isEdit}}" class="delete-btn" bindtap="onDelete">删除</button>
+  </view>
+</view>

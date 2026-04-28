@@ -1,0 +1,251 @@
+/* pages/index/index.wxss */
+
+.page { min-height: 100vh; padding-bottom: 200rpx; }
+
+/* ============ Header ============ */
+.header {
+  background: var(--color-card);
+  padding: 24rpx 32rpx;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 40rpx;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 12rpx 20rpx;
+  background: var(--color-divider);
+  border-radius: var(--radius-md);
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+.filter-icon { font-size: 24rpx; }
+
+.filter-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.filter-panel.open {
+  max-height: 400rpx;
+  margin-top: 24rpx;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.filter-label {
+  flex-shrink: 0;
+  width: 80rpx;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+}
+
+.chip-scroll { flex: 1; white-space: nowrap; }
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.chip {
+  flex-shrink: 0;
+  padding: 8rpx 24rpx;
+  background: var(--color-divider);
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  transition: all 0.2s;
+}
+
+.chip-active {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+/* ============ Todo 列表 ============ */
+.todo-list { padding: 24rpx 24rpx 0; }
+
+.todo-row {
+  position: relative;
+  margin-bottom: 16rpx;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.todo-card {
+  display: flex;
+  align-items: center;
+  background: var(--color-card);
+  padding: 24rpx 24rpx 24rpx 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  z-index: 2;
+  transition: transform 0.25s ease;
+}
+
+.todo-card.swiped {
+  transform: translateX(-200rpx);
+}
+
+.todo-card.is-done .todo-title {
+  text-decoration: line-through;
+  color: var(--color-text-tertiary);
+}
+
+.priority-bar {
+  width: 8rpx;
+  height: 80rpx;
+  border-radius: 0 4rpx 4rpx 0;
+  margin-right: 24rpx;
+}
+
+.check {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid var(--color-border);
+  border-radius: 50%;
+  margin-right: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.check.checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.check-mark {
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.todo-body { flex: 1; min-width: 0; }
+
+.todo-title {
+  font-size: 30rpx;
+  color: var(--color-text-primary);
+  word-break: break-all;
+  margin-bottom: 8rpx;
+}
+
+.todo-meta {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  font-size: 22rpx;
+}
+
+.meta-tag {
+  font-size: 24rpx;
+}
+
+.meta-due {
+  color: var(--color-text-tertiary);
+}
+
+.meta-due.overdue {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+/* ============ 左滑操作 ============ */
+.swipe-actions {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: stretch;
+  z-index: 1;
+}
+
+.swipe-btn {
+  width: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 26rpx;
+}
+
+.swipe-btn.archive { background: var(--color-accent); }
+.swipe-btn.delete  { background: var(--color-danger); }
+
+/* ============ 空状态 ============ */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 200rpx;
+}
+
+.empty-emoji {
+  font-size: 120rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: var(--color-text-secondary);
+  margin-bottom: 12rpx;
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: var(--color-text-tertiary);
+}
+
+/* ============ FAB ============ */
+.fab {
+  position: fixed;
+  right: 48rpx;
+  bottom: 48rpx;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  background: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+  z-index: 100;
+  transition: transform 0.2s;
+}
+
+.fab:active {
+  transform: scale(0.9);
+}
+
+.fab-icon {
+  color: #ffffff;
+  font-size: 56rpx;
+  font-weight: 300;
+  line-height: 1;
+}

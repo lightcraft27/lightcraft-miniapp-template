@@ -1,0 +1,28 @@
+<view class="page {{pageClass}}">
+  <view class="header">
+    <text class="header-title">已归档（{{list.length}}）</text>
+    <view wx:if="{{!isEmpty}}" class="clear-btn" bindtap="onClearAll">全部清空</view>
+  </view>
+
+  <view wx:if="{{isEmpty}}" class="empty">
+    <text class="empty-emoji">📦</text>
+    <text class="empty-text">还没有归档</text>
+    <text class="empty-hint">在待办列表左滑可以归档</text>
+  </view>
+
+  <view wx:else class="list">
+    <view wx:for="{{list}}" wx:key="id" class="row card">
+      <view class="row-body">
+        <view class="row-title">{{item.title}}</view>
+        <view class="row-meta">
+          <text>{{item._categoryEmoji}}</text>
+          <text wx:if="{{item._doneStr}}" class="done-time">完成于 {{item._doneStr}}</text>
+        </view>
+      </view>
+      <view class="row-actions">
+        <view class="row-btn restore" data-id="{{item.id}}" catchtap="onUnarchive">恢复</view>
+        <view class="row-btn delete" data-id="{{item.id}}" catchtap="onDelete">删除</view>
+      </view>
+    </view>
+  </view>
+</view>

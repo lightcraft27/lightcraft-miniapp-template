@@ -1,0 +1,111 @@
+/* app.wxss — 全局样式 */
+
+/* ============ 设计令牌（Design Tokens）============ */
+page {
+  /* 主色 */
+  --color-primary: #4A90E2;
+  --color-primary-dark: #2C7BD0;
+  --color-accent: #FF9500;
+
+  /* 优先级色 */
+  --color-priority-high: #FF4D4F;
+  --color-priority-mid: #FAAD14;
+  --color-priority-low: #52C41A;
+
+  /* 中性色 */
+  --color-bg: #F5F7FA;
+  --color-card: #FFFFFF;
+  --color-text-primary: #1F2937;
+  --color-text-secondary: #6B7280;
+  --color-text-tertiary: #9CA3AF;
+  --color-border: #E5E7EB;
+  --color-divider: #F3F4F6;
+
+  /* 状态色 */
+  --color-success: #10B981;
+  --color-danger: #EF4444;
+  --color-warning: #F59E0B;
+
+  /* 圆角 */
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+  --radius-xl: 32rpx;
+
+  /* 阴影 */
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8rpx 32rpx rgba(74, 144, 226, 0.16);
+
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+/* ============ 暗色模式 ============ */
+page.theme-dark {
+  --color-primary: #5DA3F5;
+  --color-primary-dark: #4A90E2;
+  --color-accent: #FFB340;
+
+  --color-bg: #0F172A;
+  --color-card: #1E293B;
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #CBD5E1;
+  --color-text-tertiary: #94A3B8;
+  --color-border: #334155;
+  --color-divider: #1E293B;
+
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8rpx 32rpx rgba(0, 0, 0, 0.5);
+}
+
+/* ============ 通用工具类 ============ */
+.flex { display: flex; }
+.flex-1 { flex: 1; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-col { display: flex; flex-direction: column; }
+
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-tertiary { color: var(--color-text-tertiary); }
+
+.text-sm { font-size: 24rpx; }
+.text-base { font-size: 28rpx; }
+.text-lg { font-size: 32rpx; }
+.text-xl { font-size: 36rpx; }
+
+/* 卡片 */
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  padding: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+/* 按钮 */
+.btn-primary {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 30rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-primary[disabled] {
+  background: var(--color-border);
+  color: var(--color-text-tertiary);
+  box-shadow: none;
+}
+
+button::after { border: none; }
+
+/* 滚动隐藏滚动条 */
+::-webkit-scrollbar { display: none; }
