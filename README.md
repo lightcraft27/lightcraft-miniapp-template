@@ -2,9 +2,14 @@
 
 > 微信小程序原生开发模板 — Todo 进阶版（分类 / 优先级 / 截止日期 / 归档 / 统计 / 夜间模式）+ CI 上传预览 + 成员管理一站式集成。
 
+[![GitHub Stars](https://img.shields.io/github/stars/lightcraft27/lightcraft-miniapp-template?style=social)](https://github.com/lightcraft27/lightcraft-miniapp-template/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/lightcraft27/lightcraft-miniapp-template?style=social)](https://github.com/lightcraft27/lightcraft-miniapp-template/network/members)
+[![License](https://img.shields.io/badge/license-MIT-blue)](#)
+
+> 🌟 **如果这个模板帮你节省了时间，请点个 [Star](https://github.com/lightcraft27/lightcraft-miniapp-template) 支持一下，这是开源作者最大的动力。**
+
 ## ✨ 特性
 
-- **🚀 微信小程序原生**：不用 Remax/React/Taro，纯 WXML/WXSS/JS，代码清晰、零编译损耗、上手即懂
 - **📋 完整 Todo 功能**：分类（5种）/ 优先级（3级）/ 截止日期 / 已完成归档 / 数据统计 / 夜间模式
 - **🎨 轻舟蓝设计系统**：CSS 变量驱动的主题切换，明暗模式无缝
 - **⚙️ CI 集成**：`miniprogram-ci` 上传/预览/SourceMap，`miniprogram-mp-ci` 成员管理
@@ -220,8 +225,29 @@ git ls-files | findstr "private"
 
 ---
 
+## 💖 支持这个项目
+
+如果这个模板：
+
+- ✅ 帮你**省下了从零搭建的几小时**
+- ✅ 让你**第一次跑通了小程序 CI 预览**
+- ✅ 给你**学小程序原生开发提供了参考**
+
+**请花 1 秒点个 ⭐ Star** —— 这是最低成本、对作者却最有意义的反馈。
+你的 Star 会让更多需要它的开发者发现这个模板。
+
+👉 [**点击给本仓库 Star**](https://github.com/lightcraft27/lightcraft-miniapp-template) 👈
+
+也欢迎你：
+- 🐛 [提 Issue](https://github.com/lightcraft27/lightcraft-miniapp-template/issues) 反馈 bug 或建议
+- 🔀 Fork 后改造成自己的项目，并在 README 里链接回这个仓库
+- 📣 分享给身边正在做小程序的朋友
+
+---
+
 ## 📌 模板来源
 
 - **作者**：轻舟（@lightcraft）
 - **小程序账号**：轻舟测量计算工具（wx3971fd454674f8b5）
 - **创建日期**：2026-04-28
+- **仓库地址**：<https://github.com/lightcraft27/lightcraft-miniapp-template>
